@@ -1,0 +1,29 @@
+// Versionsinfo + Manifest fuer DeadIsland2Trainer.exe
+1 VERSIONINFO
+FILEVERSION 2,2,0,0
+PRODUCTVERSION 2,2,0,0
+FILEFLAGSMASK 0x3F
+FILEFLAGS 0x0
+FILEOS 0x40004
+FILETYPE 0x1
+FILESUBTYPE 0x0
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040704B0"
+    BEGIN
+      VALUE "FileDescription", "Dead Island 2 Trainer - Unendlich Leben"
+      VALUE "FileVersion", "2.2.0.0"
+      VALUE "InternalName", "DeadIsland2Trainer"
+      VALUE "OriginalFilename", "DeadIsland2Trainer.exe"
+      VALUE "ProductName", "Dead Island 2 Trainer (privat)"
+      VALUE "ProductVersion", "2.2.0.0"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x0407, 1200
+  END
+END
+
+1 24 "trainer.manifest"

@@ -1,0 +1,21 @@
+# Persoenliches Profil des Trainers (spielversionsabhaengig)
+*.profile
+
+# Visual Studio / Build
+.vs/
+bin/
+obj/
+*.user
+*.suo
+# Python
+env/
+venv/
+.venv/
+__pycache__/
+*.pyc
+# System
+Thumbs.db
+desktop.ini
+~$*
+*.exe
+*.log
