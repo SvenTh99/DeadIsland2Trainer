@@ -1546,13 +1546,22 @@ static u32 obj_size(UEContext* c, u64 obj) {
 static inline float fabs_f(float x) { return x < 0 ? -x : x; }
 
 u32 ue_find_copies(UEContext* c, const u64* objs, u32 nObjs, u32 vBits, const u64* exclude, u32 nEx, UECopy* out, u32 maxOut) {
+    return ue_find_copies_range(c, objs, nObjs, vBits, vBits, exclude, nEx, out, maxOut);
+}
+
+u32 ue_find_copies_range(UEContext* c, const u64* objs, u32 nObjs, u32 aBits, u32 bBits, const u64* exclude, u32 nEx,
+                         UECopy* out, u32 maxOut) {
     if (!ue_ready(c)) return 0;
-    const float v = bits_f32(vBits);
-    if (!f32_finite(v) || v < 1.0f || v > 1e7f) return 0;
+    float lo = bits_f32(aBits), hi = bits_f32(bBits);
+    if (!f32_finite(lo) || !f32_finite(hi)) return 0;
+    if (lo > hi) { const float t = lo; lo = hi; hi = t; }
+    if (lo < 1.0f || hi > 1e7f) return 0;
+    const float v = hi;
     float tol = v * 1e-5f;
     if (tol < 0.01f) tol = 0.01f;
+    // Ganzzahl-Vergleich nur fuer einen exakten Wert (keine Spanne)
     const float rv = (float)(i32)(v + 0.5f);
-    const bool integral = fabs_f(v - rv) < 0.001f && rv >= 10.0f;
+    const bool integral = lo == hi && fabs_f(v - rv) < 0.001f && rv >= 10.0f;
     const i32 iv = (i32)rv;
     u32 n = 0;
     for (u32 k = 0; k < nObjs; k++) {
@@ -1576,7 +1585,7 @@ u32 ue_find_copies(UEContext* c, const u64* objs, u32 nObjs, u32 vBits, const u6
             if (ex) continue;
             const u32 w = rd32(c->spanBuf + off);
             const float fw = bits_f32(w);
-            const bool fm = f32_finite(fw) && fabs_f(fw - v) <= tol;
+            const bool fm = f32_finite(fw) && fw >= lo - tol && fw <= hi + tol;
             const bool im = integral && (i32)w == iv;
             if (!fm && !im) continue;
             if (n >= maxOut) return n;

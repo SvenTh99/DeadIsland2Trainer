@@ -981,6 +981,17 @@ static void add_learned(const UECopy* cp, u32 n, u32 targetBits) {
 // Ein Wert aus der Namenssuche musste korrigiert werden (Treffer). Liegt das Leben noch an einer
 // zweiten, nicht benannten Stelle, hat diese jetzt denselben Wert - beim naechsten (anderen) Wert
 // wird bestaetigt und mit eingefroren.
+// Liegt v zwischen a und b (Float, mit Toleranz)? a/b: Leben vor und nach einem Spiel-Tick.
+static bool in_span(u32 v, u32 a, u32 b) {
+    if (same_value(VT_F32, v, a) || same_value(VT_F32, v, b)) return true;
+    const float fv = bits_f32(v), fa = bits_f32(a), fb = bits_f32(b);
+    return (fv >= fa && fv <= fb) || (fv >= fb && fv <= fa);
+}
+
+static u32 last_dip(u32 i) { return __atomic_load_n(&g.fz.items[i].lastDip, __ATOMIC_ACQUIRE); }
+
+// Der Wert "dip" ist beim Aufruf bis zu ~100 ms alt; regeneriert das Spiel in der Zeit weiter, liegt das
+// versteckte Leben schon hoeher. Deshalb wird immer gegen die Spanne bis zum frischesten Stand verglichen.
 static void on_dip(u32 i, u32 dip) {
     if (i >= 4) return;
     const FreezeItem& it = g.fz.items[i];
@@ -993,9 +1004,16 @@ static void on_dip(u32 i, u32 dip) {
             u64 vt = 0;
             u32 v = 0;
             if (!plat::proc_read(p.c[k].owner, &vt, 8) || vt != p.c[k].vtable) continue;
+            const u32 before = last_dip(i);
             if (!plat::proc_read(p.c[k].addr, &v, 4)) continue;
-            const bool match = p.c[k].type == VT_F32 ? same_value(VT_F32, v, dip)
-                                                      : (i32)v == (i32)(bits_f32(dip) + 0.5f);
+            const u32 after = last_dip(i);
+            bool match;
+            if (p.c[k].type == VT_F32)
+                match = !same_value(VT_F32, v, p.dip) &&
+                        (in_span(v, dip, before) || in_span(v, before, after));
+            else
+                match = (i32)v != (i32)(bits_f32(p.dip) + 0.5f) &&
+                        ((i32)v == (i32)(bits_f32(dip) + 0.5f) || (i32)v == (i32)(bits_f32(after) + 0.5f));
             if (match) conf[nc++] = p.c[k];
         }
         p.n = 0;
@@ -1006,8 +1024,17 @@ static void on_dip(u32 i, u32 dip) {
     u64 objs[3] = { it.owner, g.player.pawn, g.player.playerState };
     u64 ex[FREEZE_MAX];
     for (u32 k = 0; k < g.fz.count; k++) ex[k] = g.fz.items[k].addr;
-    const u32 n = ue_find_copies(g.ue, objs, 3, dip, ex, g.fz.count, p.c, 16);
-    if (n == 0 || n >= 16) p.nextTry = now + 2000;
+    const u32 fresh = last_dip(i);
+    u32 n = ue_find_copies_range(g.ue, objs, 3, dip, fresh, ex, g.fz.count, p.c, 16);
+    if (n == 0) {                                   // Spiel hat waehrend der Suche weitergezaehlt: einmal nachfassen
+        const u32 fresh2 = last_dip(i);
+        if (!same_value(VT_F32, fresh2, fresh)) n = ue_find_copies_range(g.ue, objs, 3, fresh, fresh2, ex, g.fz.count, p.c, 16);
+        dip = fresh2;
+    } else {
+        dip = fresh;
+    }
+    if (n >= 16) p.nextTry = now + 2000;
+    else if (n == 0) p.nextTry = now + 300;
     if (p.lines >= 40) { p.n = n < 16 ? n : 0; p.dip = dip; return; }
     p.lines++;
     Text t;

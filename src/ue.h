@@ -73,6 +73,10 @@ bool ue_find_bool(UEContext* c, u64 obj, const char* name, u64* byteAddr, u8* ma
 // Sucht in den Objekten 4-Byte-Werte gleich v (Float, bei ganzzahligem v auch Int32). Gibt maxOut
 // zurueck, wenn es mehr Treffer gibt (dann mehrdeutig).
 u32  ue_find_copies(UEContext* c, const u64* objs, u32 nObjs, u32 vBits, const u64* exclude, u32 nEx, UECopy* out, u32 maxOut);
+// Wie ue_find_copies, aber Float-Werte zwischen a und b (z. B. Leben vor und nach einem Spiel-Tick,
+// wenn das Spiel den Wert waehrend der Suche weiter veraendert, etwa durch Regeneration).
+u32  ue_find_copies_range(UEContext* c, const u64* objs, u32 nObjs, u32 aBits, u32 bBits, const u64* exclude, u32 nEx,
+                          UECopy* out, u32 maxOut);
 // Diagnose ins Log: Zahlen- und Bool-Eigenschaften eines Objekts mit Werten.
 void ue_dump_object(UEContext* c, u64 obj);
 // Diagnose ins Log: Aenderungen in den Objekten protokollieren (Treffer = sinkende Werte).
