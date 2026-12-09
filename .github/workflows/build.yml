@@ -27,6 +27,13 @@ jobs:
       - name: Tests
         run: ./tests/run_tests.sh
 
+      - name: Trainer-Log der Tests sichern
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-log
+          path: /tmp/di2emu/DeadIsland2Trainer.log
+
       - name: Paket schnüren
         run: |
           if [[ "$GITHUB_REF" == refs/tags/v* ]]; then ver="$GITHUB_REF_NAME"; else ver="dev-${GITHUB_SHA::7}"; fi
