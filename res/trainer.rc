@@ -16,8 +16,9 @@ BEGIN
       VALUE "FileVersion", "2.2.0.0"
       VALUE "InternalName", "DeadIsland2Trainer"
       VALUE "OriginalFilename", "DeadIsland2Trainer.exe"
-      VALUE "ProductName", "Dead Island 2 Trainer (privat)"
+      VALUE "ProductName", "Dead Island 2 Trainer (inoffiziell)"
       VALUE "ProductVersion", "2.2.0.0"
+      VALUE "LegalCopyright", "Copyright (C) 2026 SvenTh99, GPL-3.0-or-later"
     END
   END
   BLOCK "VarFileInfo"

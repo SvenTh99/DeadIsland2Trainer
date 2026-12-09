@@ -1,112 +1,117 @@
-# Dead Island 2 Trainer – Unendlich Leben (v2.2)
+# Dead Island 2 Trainer – Unendlich Leben
 
-Kleiner Trainer (eine `.exe`, ~175 KB, keine Installation), der dein Leben in Dead Island 2 auf dem Maximum hält.
+Kleiner Trainer für **Dead Island 2** (PC): hält das Leben deiner Spielfigur auf dem Maximum.
+Eine einzelne `.exe` (~175 KB), keine Installation, keine DLL-Injektion, keine veränderten Spieldateien.
+
+> ⚠️ **Inoffizielles Fan-Projekt.** Nicht verbunden mit Dambuster Studios, Deep Silver oder PLAION und von
+> ihnen weder unterstützt noch geprüft. „Dead Island“ ist eine Marke ihres jeweiligen Inhabers; der Name wird
+> nur verwendet, um zu beschreiben, mit welchem Spiel der Trainer funktioniert. Das Repository enthält
+> **keine** Dateien, Grafiken oder Code aus dem Spiel.
+>
+> Nur für das **Einzelspiel** gedacht. Nutzung auf eigene Gefahr – bitte nicht in Koop-Partien mit anderen
+> einsetzen, die das nicht wollen.
+
+## Download
+
+Unter [Releases](../../releases) die Datei `DeadIsland2Trainer-…-win-x64.zip` herunterladen und entpacken.
+Die `.exe` wird ausschließlich von GitHub Actions aus diesem Quellcode gebaut. Prüfen lässt sich das mit der
+[GitHub CLI](https://cli.github.com):
+
+```powershell
+gh attestation verify .\DeadIsland2Trainer-v2.2.0-win-x64.zip --repo SvenTh99/DeadIsland2Trainer
+```
+
+**Virenscanner** melden Trainer oft als „HackTool“ oder „Riskware“, weil sie in fremden Prozessspeicher
+schreiben. Wer der fertigen Datei nicht traut, baut selbst (siehe unten).
 
 ## Benutzung
 
-1. `DeadIsland2Trainer.exe` starten (Doppelklick) und das Fenster offen lassen – vor oder nach dem Spiel,
-   egal.
-2. Dead Island 2 starten und einen Spielstand laden – **fertig.** Im Startbildschirm und Hauptmenü wartet
-   der Trainer nur still. Sobald deine Spielfigur im Spiel ist, schaltet er Unendlich Leben von selbst ein
-   (aufsteigender Dreiklang). Nach Tod, Schnellreise und Ladebildschirmen findet er die neue Spielfigur
-   automatisch wieder.
+1. `DeadIsland2Trainer.exe` starten und das Fenster offen lassen – vor oder nach dem Spiel.
+2. Dead Island 2 starten und einen Spielstand laden. **Fertig:** Sobald deine Spielfigur im Spiel ist,
+   schaltet der Trainer Unendlich Leben selbst ein (aufsteigender Dreiklang). Nach Tod, Schnellreise und
+   Ladebildschirmen findet er die Spielfigur automatisch wieder.
 
-`F5` schaltet aus und wieder ein, `F1` sucht sofort (z. B. nach `F5` = aus).
+Im Startbildschirm und Hauptmenü wartet der Trainer nur. Beenden: Fenster schließen – dabei werden alle
+Änderungen zurückgenommen.
 
-Zusätzlich zum Einfrieren des Lebens setzt der Trainer den eingebauten Unverwundbar-Schalter der Unreal Engine
-(`bCanBeDamaged`) der eigenen Spielfigur. `F5` (AUS) und das Schließen des Trainer-Fensters stellen ihn wieder her.
+### Tasten
 
-### Wie die Automatik funktioniert
+Die Tasten funktionieren auch, während das Spiel im Vordergrund ist.
 
-Dead Island 2 ist ein Unreal-Engine-4.25-Spiel. Der Trainer liest – wie Modding-Werkzeuge (UE4SS, Dumper) – die
-Namen-Tabelle (`FNamePool`) und die Liste aller Objekte (`GUObjectArray`) aus dem Spielspeicher, sucht den
-PlayerController, darüber deine Spielfigur und alles, was ihr gehört (Komponenten, Attribut-Sets), und friert
-dort die Eigenschaft **`Health`** ein – gefunden **per Name**, nicht über feste Adressen. Deshalb funktioniert
-das auch nach Spiel-Updates. Das Maximum (`MaxHealth`) wird mitgelesen und als Zielwert verwendet.
-Dabei wird nichts in das Spiel geladen (keine DLL) und keine Spieldatei verändert.
+| Taste | Funktion |
+|---|---|
+| `F5` | Unendlich Leben AN / AUS |
+| `F1` | Jetzt suchen bzw. wieder einschalten (passiert im Spiel normalerweise von selbst) |
+| `F8` | Manuelle Suche starten (im Spiel, bei vollem Leben) |
+| `F2` | Manuelle Suche: Treffer eingesteckt (sofort drücken) |
+| `F3` | Manuelle Suche: Leben ist gestiegen (Regeneration, Medkit, Essen) |
+| `F4` | Manuelle Suche: Leben ist wieder ganz voll und steht still |
+| `F6` | Schnellsuche mit gespeichertem Profil |
+| `F9` | Datentyp Float/Integer umschalten (nur manuelle Suche) |
 
-## Falls die Automatik nichts findet: manuelle Suche
+`F8` und `F6` fragen im Hauptmenü erst nach („Taste nochmal drücken“), damit nicht versehentlich im Menü
+gesucht wird.
+
+### Töne
+
+| Ton | Bedeutung |
+|---|---|
+| aufsteigender Dreiklang | Unendlich Leben **AN** |
+| zwei Töne abwärts | **AUS** |
+| kurzer Piep | Schritt erledigt |
+| hoher Doppelton | bereit für `F5` |
+| tiefer Brummton | Hinweis im Trainer-Fenster lesen |
+
+### Manuelle Suche (falls die Automatik nichts findet)
 
 Der Trainer meldet das im Fenster. Dann **im Spiel**:
 
 1. Bei **vollem** Leben `F8` drücken (Speicherabbild, dauert ein paar Sekunden).
-2. **Treffer einstecken und sofort `F2`** drücken. Dabei möglichst nicht selbst schlagen oder sprinten
-   (sonst sinkt auch die Ausdauer und sieht aus wie Leben).
+2. **Treffer einstecken und sofort `F2`** drücken. Dabei möglichst nicht selbst schlagen oder sprinten –
+   sonst sinkt auch die Ausdauer und sieht aus wie Leben.
 3. Wächst das Leben nach: `F3`. Ist der Balken **wieder ganz voll und steht still**: `F4`.
 4. Schritte 2–3 wiederholen, bis **„Bereit!“** erscheint (hoher Doppelton), dann `F5`.
 
-Die Reihenfolge und der genaue Zeitpunkt sind unkritisch: Der Trainer beobachtet die Kandidaten zwischen den
-Tasten selbst (kleinster/größter Wert seit dem letzten Schritt), und `F4` prüft „voll und stillstehend“ neu,
-statt mit einem alten Wert zu vergleichen. Nach einer manuellen Suche wird ein Profil gespeichert
-(Rückfall, `F6`).
+Reihenfolge und Zeitpunkt sind unkritisch: Der Trainer beobachtet die Kandidaten zwischen den Tasten selbst.
+Nach einer erfolgreichen manuellen Suche speichert er ein Profil für die Schnellsuche (`F6`).
 
-## Tasten
+## Wie es funktioniert
 
-| Taste | Funktion |
-|---|---|
-| `F1` | Jetzt suchen / wieder einschalten (passiert im Spiel normalerweise von selbst) |
-| `F5` | Unendlich Leben AN / AUS |
-| `F8` | Manuelle Suche starten (im Spiel, bei vollem Leben) |
-| `F2` | Treffer eingesteckt (sofort drücken) |
-| `F3` | Leben ist gestiegen (Regeneration, Medkit, Essen) |
-| `F4` | Leben ist wieder ganz voll und steht still |
-| `F6` | Schnellsuche mit gespeichertem Profil |
-| `F9` | Datentyp Float/Integer (nur manuelle Suche) |
+Dead Island 2 basiert auf der Unreal Engine 4.25. Der Trainer liest – wie gängige Modding-Werkzeuge – von
+außen die Namen-Tabelle (`FNamePool`) und die Objektliste (`GUObjectArray`) aus dem Spielspeicher, sucht den
+PlayerController, darüber deine Spielfigur und deren Komponenten und hält dort die Eigenschaft **`Health`**
+auf `MaxHealth`. Gefunden wird alles **per Name**, nicht über feste Adressen – deshalb übersteht der Trainer
+auch Spiel-Updates.
 
-Die Tasten funktionieren auch, während das Spiel im Vordergrund ist. Beenden: Fenster schließen.
-`F8`/`F6` im Hauptmenü fragen erst nach („Taste nochmal drücken“), damit nicht versehentlich im Menü
-gesucht wird.
+Zusätzlich:
 
-## Töne
+- setzt er den Unverwundbar-Schalter der Engine (`bCanBeDamaged`) der eigenen Spielfigur,
+- erkennt er versteckte Kopien des Lebenswerts und hält sie mit fest,
+- prüft er vor jedem Schreiben, ob das Objekt noch existiert.
 
-- aufsteigender Dreiklang: Unendlich Leben **AN**
-- zwei Töne abwärts: **AUS**
-- kurzer Piep: Schritt erledigt · hoher Doppelton: bereit für `F5`
-- tiefer Brummton: Hinweis im Trainer-Fenster lesen
+`F5` (AUS) und das Schließen des Fensters stellen alle Werte wieder her.
 
-## Logdatei
-
-Jeder Lauf schreibt `DeadIsland2Trainer.log` neben die `.exe` (mit allen Meldungen und einer Diagnose der
-Unreal-Analyse: gefundene Strukturen, erkanntes Layout, Spielfigur, eingefrorene Werte). Findet der Trainer
-bei einer Spielfigur kein Leben, schreibt er deren Zahlenwerte (Name = Wert) ins Log; erkennt er den Aufbau
-der Spielstrukturen nicht, einen Rohdaten-Auszug. Wenn etwas nicht klappt: einfach Bescheid geben – die Datei
-liegt im Projektordner und kann direkt ausgewertet werden.
-
-## Gut zu wissen
-
-- **Nur Solo bzw. als Host.** Der Trainer friert nur die lokale Spielfigur ein, nicht die von Koop-Gästen.
-- Das Leben wird alle 2 ms zurückgesetzt. Ein einzelner Treffer, der mehr als dein *volles* Leben abzieht,
-  könnte dich theoretisch trotzdem umhauen (sehr selten).
-- Dead Island 2 hat kein Anti-Cheat; Denuvo wurde im Oktober 2025 entfernt.
-- **Virenscanner** (z. B. G DATA) melden Trainer gern als „HackTool/Riskware“, weil sie in fremden
-  Prozessspeicher schreiben. Dann eine Ausnahme für diesen Ordner anlegen.
+**Grenzen:** Nur die lokale Spielfigur (Solo bzw. Host), nicht Koop-Gäste. Ein einzelner Treffer, der mehr
+als das *volle* Leben abzieht, kann theoretisch trotzdem tödlich sein.
 
 ## Wenn etwas nicht klappt
 
 | Meldung / Problem | Lösung |
 |---|---|
 | „Kein Zugriff auf das Spiel (Fehler 5)“ | Trainer per Rechtsklick *als Administrator* starten |
-| „Automatik nicht möglich“ | Manuelle Suche mit `F8` im Spiel; Logdatei schicken |
-| „Spielfigur gefunden, aber kein Leben-Wert erkannt“ | Manuelle Suche mit `F8`; Logdatei schicken |
-| „Nichts mehr übrig“ (manuell) | `F8` neu; `F2` sofort nach dem Treffer, `F4` nur bei ganz vollem Balken |
-| Leben sinkt trotz „AN“ | `F5` aus, `F1`; sonst manuelle Suche – und Logdatei schicken |
+| „Automatik nicht möglich“ | Manuelle Suche mit `F8` im Spiel |
+| „Spielfigur gefunden, aber kein Leben-Wert erkannt“ | Manuelle Suche mit `F8` |
+| „Nichts mehr übrig“ (manuelle Suche) | `F8` neu; `F2` sofort nach dem Treffer, `F4` nur bei ganz vollem Balken |
+| Leben sinkt trotz „AN“ | `F5` aus, `F1`; sonst manuelle Suche |
+| Schreibfehler im Fenster | Virenscanner blockiert – Ausnahme für den Ordner anlegen |
 
-## Projektstruktur
+Jeder Lauf schreibt `DeadIsland2Trainer.log` neben die `.exe` (alle Meldungen plus eine Diagnose der
+Unreal-Analyse). Für Fehlermeldungen bitte ein [Issue](../../issues) öffnen und das Log anhängen – vorher
+kurz durchsehen, ob es etwas enthält, das du nicht teilen möchtest.
 
-| Datei | Inhalt |
-|---|---|
-| `src/ue.*` | Unreal-Analyse: FNamePool (wächst mit), GUObjectArray, Layout-Erkennung, Spielfigur → Health |
-| `src/scanner.*` | manuelle Wertesuche (Abbild, Filter, Beobachtung zwischen den Schritten) |
-| `src/freezer.*` | Hintergrund-Thread zum Einfrieren, prüft vor jedem Schreiben, ob das Objekt noch lebt |
-| `src/uobject.*` | PE-Parser, Erkennung von Unreal-Objekten (Profil) |
-| `src/trainer_core.*` | gemeinsame Ablauflogik (Profil, Schnellsuche, Freeze-Einträge) |
-| `src/main_win.cpp` | Konsolenoberfläche, Hotkeys, Automatik (erst im Spiel), Überwachung, Logdatei |
-| `src/platform_win.cpp`, `src/win32.h`, `src/rt_win.cpp` | Windows-Schicht ohne SDK und C-Runtime |
-| `tests/` | simuliertes UE4-Spiel (auch mit schrittweisem Start), Kerntests, End-to-End-Test der Oberfläche |
+## Selbst bauen und testen
 
-## Neu bauen und testen
-
-In WSL oder Linux:
+Gebaut wird mit clang/lld ohne Visual Studio, Windows SDK oder C-Runtime – unter Linux oder WSL:
 
 ```bash
 sudo apt install clang lld llvm
@@ -114,37 +119,34 @@ sudo apt install clang lld llvm
 ./tests/run_tests.sh    # Kerntests + End-to-End-Test gegen ein simuliertes Spiel
 ```
 
-## Änderungen in v2.2 (nach dem zweiten Test: Schaden nur „verlangsamt“)
+Die Tests laufen gegen ein simuliertes UE-4.25-Spiel (schrittweiser Start wie beim echten Spiel, versteckte
+Kopie des Lebens, `bCanBeDamaged`) und steuern die echte Oberfläche über eine emulierte Win32-API.
 
-Im echten Spiel liegt das Leben in `BPC_Player_SimpleHealth_C.Health` (Beispiel: 2424 von 2988). Eingefroren hat
-das den Schaden nur gefühlt verlangsamt. Deshalb:
+| Datei | Inhalt |
+|---|---|
+| `src/ue.*` | Unreal-Analyse: FNamePool, GUObjectArray, Layout-Erkennung, Spielfigur → Health |
+| `src/scanner.*` | Manuelle Wertesuche (Abbild, Filter, Beobachtung zwischen den Schritten) |
+| `src/freezer.*` | Hintergrund-Thread zum Einfrieren; prüft vor jedem Schreiben, ob das Objekt noch lebt |
+| `src/uobject.*` | PE-Parser, Erkennung von Unreal-Objekten (Profil) |
+| `src/trainer_core.*` | Gemeinsame Ablauflogik (Profil, Schnellsuche, Freeze-Einträge) |
+| `src/main_win.cpp` | Konsolenoberfläche, Hotkeys, Automatik, Überwachung, Logdatei |
+| `src/platform_win.cpp`, `src/win32.h`, `src/rt_win.cpp` | Windows-Schicht ohne SDK und C-Runtime |
+| `tests/` | Simuliertes Spiel, Kerntests, End-to-End-Test der Oberfläche |
 
-- **Versteckte Kopie lernen:** Muss der Trainer das Leben nach einem Treffer korrigieren, sucht er in der
-  Health-Komponente, der Spielfigur und dem PlayerState nach einer zweiten Stelle mit genau demselben Wert.
-  Hat sie beim nächsten Treffer wieder denselben Wert, wird sie mit eingefroren („Versteckte Kopie des Lebens
-  gefunden“).
-- **Unverwundbar-Schalter** der Engine (`bCanBeDamaged`) wird zusätzlich gesetzt.
-- **Fehlgriff entfernt:** `HealthFractionOnRevive` und ähnliche Werte (Revive, Fraction, Restore …) werden
-  nicht mehr eingefroren.
-- **Mehr Kandidaten:** bis zu 4096 Objekte der Spielfigur (vorher 512), mit Klassen-Cache.
-- **Messung im Log:** Korrekturen je Wert (wie oft, wie tief das Leben fiel), Schreibfehler (z. B. vom
-  Virenscanner blockiert – dann auch eine Meldung im Fenster), das Datenmodell der Health-Komponente und ein
-  Änderungs-Journal (welche Werte sinken bei Treffern).
+Ein Tag `v*` (z. B. `git tag v2.2.0` und `git push origin v2.2.0`) baut über GitHub Actions automatisch das
+Release-ZIP.
 
-## Änderungen in v2.1 (nach dem ersten Test mit dem echten Spiel)
+## Versionen
 
-- **Automatik:** v2.0 hat die Namen-Tabelle des Spiels nur einmal beim Anhängen gelesen. Weil der Trainer
-  schon während des Spielstarts dabei war, fehlten die später angelegten Namen-Blöcke – die Eigenschaften
-  der Klassen waren „namenlos“ („64 Felder, 61 ungültig“). Jetzt wird die Tabelle laufend nachgeladen; dazu
-  erkennt der Trainer mehrere Unreal-Layouts selbst und schreibt bei Problemen Rohdaten ins Log.
-- **Manuelle Suche:** `F4` hat mit dem Wert vom letzten Schritt verglichen – wuchs das Leben bei `F3` noch,
-  flog das echte Leben bei `F4` raus. Jetzt: neu einlesen, „voll und stillstehend“ prüfen; `F2`/`F3`
-  vergleichen mit dem größten/kleinsten Wert seit dem letzten Schritt.
-- **Erst im Spiel:** Im Startbildschirm und Menü wird nicht mehr gesucht; `F1` startet keine manuelle Suche
-  mehr von selbst.
+- **2.2** – Versteckte Kopien des Lebens werden erkannt und mit eingefroren; zusätzlich `bCanBeDamaged`;
+  Werte wie `HealthFractionOnRevive` werden nicht mehr fälschlich eingefroren; bis zu 4096 Objekte je
+  Spielfigur; ausführlichere Messwerte im Log.
+- **2.1** – Namen-Tabelle wird laufend nachgeladen (behebt „namenlose“ Eigenschaften bei frühem Start);
+  mehrere Unreal-Layouts; manuelle Suche robuster; Suche erst im Spiel, nicht im Menü.
+- **2.0** – Automatik über die Unreal-Strukturen statt reiner Wertesuche.
 
-Getestet gegen ein simuliertes UE-4.25-Spiel mit **schrittweisem Start wie beim echten Spiel** (Trainer hängt
-sich früh an, Eigenschaftsnamen entstehen erst später in neuen Namen-Blöcken, Hauptmenü mit Kamera-Figur, dann
-Spielstand), einer **versteckten Kopie des Lebens** (die sichtbare Eigenschaft wird jeden Tick aus einem
-unbenannten Wert neu gesetzt) und dem Engine-Schalter `bCanBeDamaged`: 52 Kernprüfungen und 54 End-to-End-Prüfungen
-der echten Oberfläche.
+## Lizenz
+
+Copyright (C) 2026 SvenTh99
+
+GPL-3.0-or-later, siehe [LICENSE](LICENSE).
