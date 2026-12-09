@@ -27,6 +27,13 @@ jobs:
       - name: Tests
         run: ./tests/run_tests.sh
 
+      - name: Diagnose bei Testfehlern
+        if: failure()
+        run: |
+          ls -la /tmp /tmp/di2emu || true
+          find / -xdev -name 'DeadIsland2Trainer.log' -exec ls -la {} \; 2>/dev/null || true
+          find /tmp -maxdepth 1 -name '*di2emu*' -exec ls -la {} \; || true
+
       - name: Paket schnüren
         run: |
           if [[ "$GITHUB_REF" == refs/tags/v* ]]; then ver="$GITHUB_REF_NAME"; else ver="dev-${GITHUB_SHA::7}"; fi
