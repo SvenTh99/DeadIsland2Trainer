@@ -1114,7 +1114,11 @@ static void freeze_watch() {
     }
     // b) versteckte Kopien lernen
     if (g.reflectMode && g.learned < 4 && now >= g.learnNext) {
-        g.learnNext = now + 100;
+        // Wartet eine Kopie auf Bestaetigung, jede Runde nachsehen: regeneriert das Spiel schnell,
+        // ist der naechste (andere) Wert sonst schon vorbei, bevor er gesehen wird.
+        bool pending = false;
+        for (u32 k = 0; k < 4; k++) pending |= g_pend[k].n != 0;
+        g.learnNext = now + (pending ? 20 : 100);
         for (u32 i = 0; i < g.ueItems && i < g.fz.count; i++) {
             FreezeItem& it = g.fz.items[i];
             if (it.kind != FZ_VALUE || it.type != VT_F32 || !it.active) continue;
