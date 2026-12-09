@@ -988,6 +988,16 @@ static bool in_span(u32 v, u32 a, u32 b) {
     return (fv >= fa && fv <= fb) || (fv >= fb && fv <= fa);
 }
 
+// Hat sich v seit der Suche (Wert was) in dieselbe Richtung und ungefaehr so weit bewegt wie das
+// sichtbare Leben (jetzt now)? Das echte Leben ist dem sichtbaren oft ein paar Spiel-Ticks voraus.
+static bool co_moving(u32 v, u32 was, u32 now) {
+    const float fv = bits_f32(v), fw = bits_f32(was), fn = bits_f32(now);
+    const float d = fn - fw, dv = fv - fw;
+    if (d == 0.0f || (d > 0) != (dv > 0)) return false;
+    const float ad = d < 0 ? -d : d, adv = dv < 0 ? -dv : dv;
+    return adv >= ad * 0.5f && adv <= ad * 2.0f + 0.01f;
+}
+
 static u32 last_dip(u32 i) { return __atomic_load_n(&g.fz.items[i].lastDip, __ATOMIC_ACQUIRE); }
 
 // Der Wert "dip" ist beim Aufruf bis zu ~100 ms alt; regeneriert das Spiel in der Zeit weiter, liegt das
@@ -1010,7 +1020,7 @@ static void on_dip(u32 i, u32 dip) {
             bool match;
             if (p.c[k].type == VT_F32)
                 match = !same_value(VT_F32, v, p.dip) &&
-                        (in_span(v, dip, before) || in_span(v, before, after));
+                        (in_span(v, dip, before) || in_span(v, before, after) || co_moving(v, p.dip, after));
             else
                 match = (i32)v != (i32)(bits_f32(p.dip) + 0.5f) &&
                         ((i32)v == (i32)(bits_f32(dip) + 0.5f) || (i32)v == (i32)(bits_f32(after) + 0.5f));
@@ -1025,7 +1035,11 @@ static void on_dip(u32 i, u32 dip) {
     u64 ex[FREEZE_MAX];
     for (u32 k = 0; k < g.fz.count; k++) ex[k] = g.fz.items[k].addr;
     const u32 fresh = last_dip(i);
-    u32 n = ue_find_copies_range(g.ue, objs, 3, dip, fresh, ex, g.fz.count, p.c, 16);
+    // Spanne um die gemessene Aenderung erweitern: das echte Leben kann dem sichtbaren voraus sein
+    float lo = bits_f32(dip), hi = bits_f32(fresh);
+    if (lo > hi) { const float t = lo; lo = hi; hi = t; }
+    const float ext = hi - lo;
+    u32 n = ue_find_copies_range(g.ue, objs, 3, f32_bits(lo - ext), f32_bits(hi + ext), ex, g.fz.count, p.c, 16);
     if (n == 0) {                                   // Spiel hat waehrend der Suche weitergezaehlt: einmal nachfassen
         const u32 fresh2 = last_dip(i);
         if (!same_value(VT_F32, fresh2, fresh)) n = ue_find_copies_range(g.ue, objs, 3, fresh, fresh2, ex, g.fz.count, p.c, 16);
